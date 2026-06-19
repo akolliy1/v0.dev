@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Megaphone, Plus, Sun, Moon } from "lucide-react"
 import { themes, type Mode } from "@/components/campaign/theme"
 import { Section } from "./section"
-import { EmptyState } from "./empty-state"
+import { EmptyState3D } from "@/components/campaign/empty-state-3d"
 import type { CampaignItem } from "./campaign-card"
 
 const liveCampaigns: CampaignItem[] = [
@@ -184,7 +184,7 @@ export function CampaignList() {
         </header>
 
         {showEmpty ? (
-          <EmptyState theme={theme} />
+          <EmptyState3D theme={theme} onCreate={() => setShowEmpty(false)} />
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
             <Section
