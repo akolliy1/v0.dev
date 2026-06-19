@@ -8,7 +8,6 @@ const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'Pepsi Lagos Watch Party Q3 — Campaign Intelligence',
   description: 'Campaign intelligence dashboard',
-  generator: 'v0.app',
   icons: {
     icon: [
       {
