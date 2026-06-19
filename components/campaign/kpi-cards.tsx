@@ -1,99 +1,52 @@
 import type { Theme } from "./theme"
-import { Card } from "./card"
-import { Sparkline } from "./sparkline"
+import { KpiCard, type KpiCardData } from "./kpi-card"
 
-interface Kpi {
-  name: string
-  target: string
-  current: number
-  goal: number
-  unit: string
-  accent: "violet" | "amber" | "emerald"
-  trend: number[]
-}
-
-const kpis: Kpi[] = [
+const kpis: KpiCardData[] = [
   {
-    name: "Reach",
-    target: "5.0M",
-    current: 3_820_000,
-    goal: 5_000_000,
-    unit: "impressions",
-    accent: "violet",
-    trend: [12, 18, 16, 24, 30, 28, 38, 44],
+    name: "ROAS",
+    value: "4.2x",
+    target: "4.0x",
+    progress: 105,
+    change: 12,
+    trend: [3.1, 3.4, 3.3, 3.7, 3.9, 4.0, 4.2],
   },
   {
-    name: "Engagement Rate",
-    target: "8.5%",
-    current: 6.4,
-    goal: 8.5,
-    unit: "avg interactions",
-    accent: "amber",
-    trend: [4, 5, 4.5, 6, 5.5, 6.2, 6, 6.4],
+    name: "Reach",
+    value: "3.8M",
+    target: "5.0M",
+    progress: 76,
+    change: 8,
+    trend: [1.2, 1.8, 2.1, 2.6, 3.0, 3.4, 3.8],
   },
   {
     name: "Sign-ups",
+    value: "11.6K",
     target: "20K",
-    current: 17_400,
-    goal: 20_000,
-    unit: "watch party RSVPs",
-    accent: "emerald",
-    trend: [2, 4, 7, 9, 11, 13, 15, 17],
+    progress: 58,
+    change: -6,
+    trend: [2, 4, 7, 9, 10, 11, 11.6],
+  },
+  {
+    name: "Conversions",
+    value: "—",
+    target: "1.5K",
+    progress: 0,
+    change: 0,
   },
 ]
 
 export function KpiCards({ theme }: { theme: Theme }) {
-  const accentColor = (a: Kpi["accent"]) =>
-    a === "violet" ? theme.violet : a === "amber" ? theme.amber : theme.emerald
-  const accentFill = (a: Kpi["accent"]) =>
-    a === "violet" ? theme.violetFill : a === "amber" ? theme.amber : theme.emerald
-
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
-      {kpis.map((k) => {
-        const pct = Math.min(100, Math.round((k.current / k.goal) * 100))
-        const color = accentColor(k.accent)
-        return (
-          <Card key={k.name} theme={theme} style={{ padding: 18 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
-              <div>
-                <div
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 600,
-                    letterSpacing: 0.3,
-                    textTransform: "uppercase",
-                    color: theme.textSecondary,
-                  }}
-                >
-                  {k.name}
-                </div>
-                <div style={{ fontSize: 28, fontWeight: 700, color: theme.text, marginTop: 6, lineHeight: 1.1 }}>
-                  {k.target}
-                </div>
-              </div>
-              <Sparkline data={k.trend} color={color} />
-            </div>
-
-            <div style={{ marginTop: 16 }}>
-              <div style={{ height: 6, borderRadius: 999, background: theme.track, overflow: "hidden" }}>
-                <div
-                  style={{
-                    width: `${pct}%`,
-                    height: "100%",
-                    borderRadius: 999,
-                    background: accentFill(k.accent),
-                  }}
-                />
-              </div>
-              <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8 }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color }}>{pct}% to target</span>
-                <span style={{ fontSize: 11, color: theme.textMuted }}>{k.unit}</span>
-              </div>
-            </div>
-          </Card>
-        )
-      })}
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+        gap: 16,
+      }}
+    >
+      {kpis.map((k) => (
+        <KpiCard key={k.name} theme={theme} data={k} />
+      ))}
     </div>
   )
 }
